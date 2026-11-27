@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rodrigo Godoy Gassols</title>
-<meta name="description" content="Business graduate and AI start-up co-founder who turns data into decisions. How I work, my first 90 days, a hiring quiz and CV Snake.">
+<meta name="description" content="Business graduate and AI start-up co-founder. What you get when you hire me: faster decisions, hours back every week, measurable growth and a teammate who owns it.">
 <meta property="og:title" content="Rodrigo Godoy Gassols">
-<meta property="og:description" content="You clicked. That already says something good about you. See how I'd make your team's work easier.">
+<meta property="og:description" content="You clicked. That already says something good about you. Here's what you're really hiring.">
 <meta property="og:image" content="face.jpg">
 <meta property="og:type" content="profile">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -206,6 +206,20 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
 .kpi tr:last-child td{border-bottom:0}
 @media (max-width:920px){.decide{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.phases,.mech{grid-template-columns:minmax(0,1fr)}}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px;text-align:left}
+@supports (grid-template-rows:subgrid){.offers{grid-template-rows:repeat(4,auto);row-gap:0}.offer{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:8px}.offer .onum{justify-self:start}}
+.offer{background:var(--card);color:var(--card-ink);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.offer .onum{font-weight:800;font-size:13px;color:#fff;background:var(--coral);border-radius:999px;padding:3px 10px;align-self:flex-start}
+.offer h3{font-size:19px;font-weight:700}
+.offer p{margin:0;font-size:15px}
+.offer .oproof{font-size:13.5px;background:#E3F5EE;color:#0E4A3A;border-radius:12px;padding:10px 12px}
+.offer .oproof b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.bottomline{margin:22px auto 0;font-size:18px;font-weight:600;color:var(--gold)}
+.explain{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:4px 0 16px;display:flex;flex-direction:column;gap:8px}
+.explain p{margin:0;font-size:14.5px;color:var(--soft)}
+.explain b{color:var(--ink)}
+@media (max-width:1000px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.offers{grid-template-rows:none}.offer{grid-row:auto}}
+@media (max-width:560px){.offers{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 </head>
@@ -217,7 +231,8 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
       <h1>You clicked. That already says something <span class="hl">good about you.</span></h1>
       <p class="lead">Most people stop at the PDF. You came further, so thank you. I'm <strong>Rodrigo Godoy Gassols</strong>, a business graduate and AI start-up co-founder who turns data into decisions. Give me two minutes and two small games, and you'll know more about me than any CV could tell you.</p>
       <div class="actions">
-        <a class="btn coral" href="#ninety">My first 90 days</a>
+        <a class="btn coral" href="#offer">What you get</a>
+        <a class="btn ghost" href="#ninety">My first 90 days</a>
         <a class="btn ghost" href="#play">Play the quiz</a>
                 <a class="btn ghost" href="Rodrigo_Godoy_Gassols_CV.pdf" target="_blank" rel="noopener">Read my CV</a>
       </div>
@@ -240,28 +255,44 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
     </div>
   </section>
 
+  <section class="block" id="offer">
+    <p class="eyebrow">What you get</p>
+    <h2>Here's what you're really hiring.</h2>
+    <p class="intro">Not just another CV. Four things your team will notice from the first month.</p>
+    <div class="offers">
+      <article class="offer"><span class="onum">01</span><h3>Faster, clearer decisions</h3><p>I turn raw data into a one-page recommendation, so you decide in minutes instead of days.</p><p class="oproof"><b>Proof</b> I analysed client data every week at IAGO and turned it into action plans.</p></article>
+      <article class="offer"><span class="onum">02</span><h3>Hours back every week</h3><p>I automate the routine work, from reports to checks and alerts, so the team spends its time where it matters.</p><p class="oproof"><b>Proof</b> I built AI automations for client workflows at my start-up.</p></article>
+      <article class="offer"><span class="onum">03</span><h3>Growth you can measure</h3><p>I look for what really drives the numbers and act on it, then I measure whether it worked.</p><p class="oproof"><b>Proof</b> Rento Peru's sales grew 30% a month for four months.</p></article>
+      <article class="offer"><span class="onum">04</span><h3>A teammate who owns it</h3><p>Once I learn a task it's mine. I document it, improve it and deliver it on time, without being chased.</p><p class="oproof"><b>Proof</b> Our logistics team kept 100 university departments on schedule.</p></article>
+    </div>
+    <p class="bottomline">In short: clearer numbers, shorter days and a stronger team. That's my offer.</p>
+  </section>
+
   <section class="block" id="decisions">
     <p class="eyebrow">How I think</p>
     <h2>Data in, a clear decision out.</h2>
-    <p class="intro">When I look at numbers I ask three questions. What changed? Why did it change? What do we do now? Here is how that looks in an energy team, where I'd automate the routine checks so the right purchases get a fast "go" and only the exceptions reach my manager.</p>
+    <p class="intro">When I look at numbers I ask three questions. What changed? Why did it change? What do we do now? Below is a small tool I built to show that thinking in action.</p>
 
     <div class="decide">
       <div class="panel dpanel">
-        <h3>Purchase check, the way I'd automate it</h3>
-        <p class="sub">This is an example of an automation, and I can build a custom one for your team quickly. Move the sliders. The rules decide in a second what would otherwise take an email thread.</p>
+        <h3>A buying decision in one second</h3>
+        <div class="explain">
+          <p><b>What is this?</b> Before a company buys energy, someone has to check four things. Is the price within budget? Are we buying more than we need? Does the order fit our credit limit? Is the price unusual compared with the last 30 days? Normally that means emails and spreadsheets. This tool runs the four checks instantly and answers <b>GO</b>, <b>ESCALATE</b> or <b>STOP</b>.</p>
+          <p><b>Try it.</b> Move the sliders and watch the answer change.</p>
+        </div>
         <div class="controls">
           <label for="price">Offer price <output id="priceOut"></output></label>
           <input type="range" id="price" min="50" max="130" step="1" value="82">
           <label for="vol">Volume <output id="volOut"></output></label>
           <input type="range" id="vol" min="1000" max="9000" step="500" value="3000">
-          <label for="cov">Already hedged for next month <output id="covOut"></output></label>
+          <label for="cov">Already bought for next month <output id="covOut"></output></label>
           <input type="range" id="cov" min="0" max="100" step="5" value="60">
         </div>
         <div class="verdict" id="verdict" aria-live="polite"><span class="vtag" id="vtag"></span><span id="vtext"></span></div>
         <ul class="rules" id="rules"></ul>
         <p class="fineprint">Fixed limits in this example: budget ceiling €95/MWh, 30-day average €78/MWh, forecast demand 10,000 MWh, credit line left €600,000.</p>
         <div class="why">
-          <p><b>Why I build these.</b> I invest in the stock market myself, and I build tools like this to know when a purchase makes sense. The final decision is always yours. Data analysed around your preferences just gets you there faster, and I always validate it against reliable sources.</p>
+          <p><b>Why I built it.</b> To show how I work. I take a team's rules and data and turn them into a tool that handles routine decisions in seconds, so people only spend time on the exceptions. The same logic works for buying raw materials, freight or stock. I use tools like this for my own investments too. The final decision is always yours, the data just gets you there faster, and I always validate it against reliable sources. I can build a custom one for your team quickly.</p>
         </div>
       </div>
 
@@ -639,7 +670,7 @@ reset(); face.onload=draw; draw();
     const value=p*v, after=c+Math.round(v/DEMAND*100);
     const list=[
       {s:p<=CEIL?"ok":"bad", t:p<=CEIL?`Price €${p} is within the €${CEIL} budget ceiling.`:`Price €${p} is above the €${CEIL} budget ceiling.`},
-      {s:after<=100?"ok":"bad", t:after<=100?`Hedged after this deal: ${after}%. We don't buy more than we need.`:`Hedged after this deal: ${after}%. That's more power than we need.`},
+      {s:after<=100?"ok":"bad", t:after<=100?`Covered after this deal: ${after}% of next month's needs. We don't buy more than we need.`:`Covered after this deal: ${after}%. That's more power than we need.`},
       {s:value<=CREDIT?"ok":"bad", t:value<=CREDIT?`Order value €${fmt(value)} fits the €${fmt(CREDIT)} credit line.`:`Order value €${fmt(value)} exceeds the €${fmt(CREDIT)} credit line.`},
       {s:p<=AVG*1.15?"ok":"warn", t:p<=AVG*1.15?`Price is within 15% of the 30-day average (€${AVG}).`:`Price is ${Math.round((p/AVG-1)*100)}% above the 30-day average. Worth a second look.`}
     ];
