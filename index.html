@@ -222,8 +222,6 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
 @media (max-width:560px){.offers{grid-template-columns:minmax(0,1fr)}}
 </style>
 
-</head>
-<body>
 <div class="wrap">
   <header class="hero">
     <div>
@@ -310,6 +308,32 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
     </div>
   </section>
 
+  <section class="block" id="snake-section">
+    <p class="eyebrow">Quick break</p>
+    <h2>Enough reading. Watch me eat the competition.</h2>
+    <p class="intro">Every application you receive is competing for the same seat. In this one, I make sure the others don't reach your inbox.</p>
+    <div class="games single">
+      <div class="panel snake-panel" aria-labelledby="snake-title">
+        <h3 id="snake-title">CV Snake</h3>
+        <p class="sub">That's me. Every CV I eat is one less in your inbox. Arrow keys, swipe or the buttons.</p>
+        <div class="snake-wrap">
+          <div class="snake-hud"><span>CVs outcompeted: <span class="score" id="sScore">0</span></span><span>Best: <span class="score" id="sBest">0</span></span></div>
+          <canvas id="snake" width="360" height="360" aria-label="Snake game board"></canvas>
+          <p class="snake-msg" id="sMsg">Press Start or an arrow key.</p>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center">
+            <button class="btn coral" type="button" id="sStart">Start</button>
+            <div class="pad" aria-label="Direction buttons">
+              <button class="up" type="button" data-d="up" aria-label="Up">↑</button>
+              <button class="left" type="button" data-d="left" aria-label="Left">←</button>
+              <button class="down" type="button" data-d="down" aria-label="Down">↓</button>
+              <button class="right" type="button" data-d="right" aria-label="Right">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="ninety">
     <p class="eyebrow">My first 90 days</p>
     <h2>How you'll know you made the right call.</h2>
@@ -376,8 +400,8 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
   </section>
 
   <section class="block" id="play">
-    <p class="eyebrow">Your turn · game one</p>
-    <h2>Two games, because you deserve better than another PDF.</h2>
+    <p class="eyebrow">Your turn</p>
+    <h2>One last game, because you deserve better than another PDF.</h2>
     <p class="intro">First, answer five questions about me and climb from coffee chat to job offer.</p>
 
     <div class="games">
@@ -406,31 +430,6 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
     </div>
   </section>
 
-  <section class="block" id="snake-section">
-    <p class="eyebrow">Game two</p>
-    <h2>Now watch me eat the competition.</h2>
-    <p class="intro">Every application you receive is competing for the same seat. In this one, I make sure the others don't reach your inbox.</p>
-    <div class="games single">
-      <div class="panel snake-panel" aria-labelledby="snake-title">
-        <h3 id="snake-title">CV Snake</h3>
-        <p class="sub">That's me. Every CV I eat is one less in your inbox. Arrow keys, swipe or the buttons.</p>
-        <div class="snake-wrap">
-          <div class="snake-hud"><span>CVs outcompeted: <span class="score" id="sScore">0</span></span><span>Best: <span class="score" id="sBest">0</span></span></div>
-          <canvas id="snake" width="360" height="360" aria-label="Snake game board"></canvas>
-          <p class="snake-msg" id="sMsg">Press Start or an arrow key.</p>
-          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center">
-            <button class="btn coral" type="button" id="sStart">Start</button>
-            <div class="pad" aria-label="Direction buttons">
-              <button class="up" type="button" data-d="up" aria-label="Up">↑</button>
-              <button class="left" type="button" data-d="left" aria-label="Left">←</button>
-              <button class="down" type="button" data-d="down" aria-label="Down">↓</button>
-              <button class="right" type="button" data-d="right" aria-label="Right">→</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="block">
     <p class="eyebrow">The short version of my story</p>
@@ -690,6 +689,5 @@ document.getElementById("copyMail").addEventListener("click",async e=>{
   setTimeout(()=>b.textContent="Copy",1800);
 });
 </script>
-
 </body>
 </html>
