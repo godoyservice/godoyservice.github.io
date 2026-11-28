@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rodrigo Godoy Gassols</title>
-<meta name="description" content="Business graduate and AI start-up co-founder. What you get when you hire me: faster decisions, hours back every week, measurable growth and a teammate who owns it.">
+<meta name="description" content="Business graduate who co-founded an AI start-up. What you get when you hire me: faster decisions, hours back every week, measurable growth and a teammate who owns it.">
 <meta property="og:title" content="Rodrigo Godoy Gassols">
-<meta property="og:description" content="You clicked. That already says something good about you. Here's what you're really hiring.">
+<meta property="og:description" content="Passed the ATS? Now meet me. Here's what you're really hiring.">
 <meta property="og:image" content="face.jpg">
 <meta property="og:type" content="profile">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
 <style>
-/* Layout: one warm landing that talks to the visitor — hero, three proof cards, two games side by side, story, and a thank-you close. Single deliberate dark-teal look with coral + gold light. */
+/* Layout: sticky section nav, hero, proof cards, offer, stage photos, decision tool (5 scenarios, ?for=&s= personalisation), snake break, 90 days, manager, quiz, timeline story, close. Single deliberate dark-teal look with coral + gold light. */
 :root{
   --ground:#0B3A3F; --ground-2:#072A2E; --card:#FFF8F0; --card-ink:#13262A; --ink:#FDF6EC; --soft:#BFD8D6;
   --coral:#FF6F59; --gold:#FFC857; --mint:#43C59E; --line:rgba(253,246,236,.16);
@@ -130,7 +130,7 @@ canvas#snake{width:100%;max-width:360px;aspect-ratio:1;border-radius:18px;backgr
 /* Story */
 .story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;align-items:stretch;text-align:left}
 .chapter{background:var(--card);color:var(--card-ink);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
-@supports (grid-template-rows:subgrid){.story{grid-template-rows:repeat(5,auto);row-gap:0}.chapter{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:8px}.chapter .when{justify-self:start}}
+@supports (grid-template-rows:subgrid){.story{grid-template-rows:repeat(6,auto);row-gap:0}.chapter{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:8px}.chapter .when{justify-self:start}}
 .chapter .when{font-size:13px;font-weight:600;color:#7A5A16;background:#FFE9B8;align-self:flex-start;padding:3px 10px;border-radius:999px}
 .chapter h3{font-size:19px;font-weight:700}
 .chapter .where{font-size:14px;color:#4C6266;margin:-4px 0 0}
@@ -220,18 +220,72 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
 .explain b{color:var(--ink)}
 @media (max-width:1000px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.offers{grid-template-rows:none}.offer{grid-row:auto}}
 @media (max-width:560px){.offers{grid-template-columns:minmax(0,1fr)}}
+
+/* Top nav + back to top */
+.topnav{position:sticky;top:0;z-index:50;background:rgba(7,42,46,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:8px max(18px,env(safe-area-inset-left,0px));overflow-x:auto;scrollbar-width:none}
+.topnav .in::-webkit-scrollbar{display:none}
+.topnav a{color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.topnav a:hover,.topnav a.on{background:rgba(255,200,87,.16);color:var(--gold)}
+.topnav a.me{color:var(--ink);font-weight:700;margin-right:auto;padding-left:0}
+.topnav a.me:hover{background:none}
+header.hero,section{scroll-margin-top:70px}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:var(--card-ink);font:800 20px var(--font);cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+/* Stage gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px auto 0;max-width:980px}
+.gallery figure{margin:0;background:var(--card);border-radius:20px;padding:10px 10px 12px;color:var(--card-ink)}
+.gallery img{width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:center bottom;display:block;border-radius:14px;background:#D9CFC2}
+.forbadge[hidden]{display:none}
+.gallery figcaption{font-size:14px;margin-top:10px;font-weight:500}
+/* Scenario tabs + simplified tool */
+.scen{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.scen button{font:600 14px var(--font);color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.scen button[aria-selected="true"]{background:var(--gold);color:var(--card-ink);border-color:var(--gold)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:16px auto 0;max-width:980px;text-align:left;align-items:start}
+.tool h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.light{display:flex;gap:16px;align-items:center;padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.bulbs{display:flex;flex-direction:column;gap:6px;padding:8px;background:#06201F;border-radius:14px;flex:none}
+.bulbs i{width:26px;height:26px;border-radius:50%;background:#1C3B3D;display:block;transition:background .2s,box-shadow .2s}
+.bulbs i.r.on{background:var(--coral);box-shadow:0 0 16px var(--coral)}
+.bulbs i.y.on{background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.bulbs i.g.on{background:var(--mint);box-shadow:0 0 16px var(--mint)}
+.light .big{font-size:30px;font-weight:800;line-height:1}
+.light p{margin:6px 0 0;font-size:14.5px;color:var(--soft)}
+.forbadge{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;background:rgba(67,197,158,.18);color:var(--mint);border:1px solid rgba(67,197,158,.4);padding:4px 12px;border-radius:999px}
+.whyline{max-width:62ch;margin:18px auto 0;font-size:15px;color:var(--ink)}
+.whyline b{color:var(--gold)}
+@media (max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}.gallery{grid-template-columns:minmax(0,1fr)}}
+/* Timeline */
+.story{position:relative;padding-top:30px}
+.story::before{content:"";position:absolute;top:10px;left:16.6%;right:16.6%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--coral),var(--gold),var(--mint))}
+.chapter{position:relative}
+.chapter::before{content:"";position:absolute;top:-27px;left:50%;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--ground-2);transform:translateX(-50%)}
+.chapter .pic{width:calc(100% + 44px);max-width:none;height:210px;margin:-22px -22px 4px;object-fit:cover;object-position:center 30%;display:block;align-self:start;border-radius:22px 22px 0 0;background:#D9CFC2}
+@media (max-width:640px){.story::before{display:none}.chapter::before{display:none}.story{padding-top:0}}
 </style>
 
+<nav class="topnav" aria-label="Sections"><div class="in">
+  <a class="me" href="#top">Rodrigo Godoy</a>
+  <a href="#offer">What you get</a>
+  <a href="#stage">On stage</a>
+  <a href="#decisions">Try my tool</a>
+  <a href="#ninety">First 90 days</a>
+  <a href="#play">Quiz</a>
+  <a href="#story">My story</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+<button class="totop" id="toTop" type="button" aria-label="Back to top">↑</button>
 <div class="wrap">
-  <header class="hero">
+  <header class="hero" id="top">
     <div>
-      <p class="eyebrow">Hi, you made it</p>
+      <p class="eyebrow" id="hello">Passed the ATS? Now meet me.</p>
       <h1>You clicked. That already says something <span class="hl">good about you.</span></h1>
-      <p class="lead">Most people stop at the PDF. You came further, so thank you. I'm <strong>Rodrigo Godoy Gassols</strong>, a business graduate and AI start-up co-founder who turns data into decisions. Give me two minutes and two small games, and you'll know more about me than any CV could tell you.</p>
+      <p class="lead">Most people stop at the PDF. You came further, so thank you. I'm <strong>Rodrigo Godoy Gassols</strong>, a Master of Business graduate who co-founded an AI start-up. I turn data into decisions. Give me two minutes and two small games, and you'll know more about me than any CV could tell you.</p>
       <div class="actions">
         <a class="btn coral" href="#offer">What you get</a>
-        <a class="btn ghost" href="#ninety">My first 90 days</a>
-        <a class="btn ghost" href="#play">Play the quiz</a>
+        <a class="btn ghost" href="#decisions">Try my tool</a>
+        <a class="btn ghost" href="#story">My story</a>
                 <a class="btn ghost" href="Rodrigo_Godoy_Gassols_CV.pdf" target="_blank" rel="noopener">Read my CV</a>
       </div>
     </div>
@@ -244,8 +298,8 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
   </header>
 
   <section class="proof" aria-label="Why I'm worth your time">
-    <div class="pcard"><b>+30%</b><p>a month in sales for my client Rento Peru, four months in a row. I found what drove their numbers every week and changed the plan.</p></div>
-    <div class="pcard"><b>100</b><p>university departments our logistics team kept on schedule at The University of Queensland, using order data to fix delays.</p></div>
+    <div class="pcard"><b data-count="30" data-pre="+" data-suf="%">+30%</b><p>a month in sales for my client Rento Peru, four months in a row. I found what drove their numbers every week and changed the plan.</p></div>
+    <div class="pcard"><b data-count="100">100</b><p>university departments our logistics team kept on schedule at The University of Queensland, using order data to fix delays.</p></div>
     <div class="pcard mapcard">
       <h3>Experience across the world</h3>
       <p>Raised in Peru, a Master's in Australia, now in Europe and ready to move where the work is. I've worked with clients from Latin America, Europe and the USA, and pitched in person at UC Berkeley through the University of Lima.</p>
@@ -266,46 +320,44 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
     <p class="bottomline">In short: clearer numbers, shorter days and a stronger team. That's my offer.</p>
   </section>
 
-  <section class="block" id="decisions">
-    <p class="eyebrow">How I think</p>
-    <h2>Data in, a clear decision out.</h2>
-    <p class="intro">When I look at numbers I ask three questions. What changed? Why did it change? What do we do now? Below is a small tool I built to show that thinking in action.</p>
+  <section class="block" id="stage">
+    <p class="eyebrow">Proof, not promises</p>
+    <h2>I've already done this in front of a room.</h2>
+    <p class="intro">The University of Lima's entrepreneurship centre invited me to speak about building IAGO, and later to help evaluate new start-ups.</p>
+    <div class="gallery">
+      <figure><img src="stage.webp" alt="Rodrigo speaking on an InnovaULima panel at the University of Lima" width="900" height="749" loading="lazy" decoding="async"><figcaption>Speaking on an InnovaULima panel. I'm on the right.</figcaption></figure>
+      <figure><img src="innovation-week.webp" alt="Rodrigo with the speakers at Innovation Week, University of Lima" width="698" height="523" loading="lazy" decoding="async"><figcaption>Innovation Week at the University of Lima. I'm third from the right.</figcaption></figure>
+    </div>
+  </section>
 
-    <div class="decide">
-      <div class="panel dpanel">
-        <h3>A buying decision in one second</h3>
-        <div class="explain">
-          <p><b>What is this?</b> Before a company buys energy, someone has to check four things. Is the price within budget? Are we buying more than we need? Does the order fit our credit limit? Is the price unusual compared with the last 30 days? Normally that means emails and spreadsheets. This tool runs the four checks instantly and answers <b>GO</b>, <b>ESCALATE</b> or <b>STOP</b>.</p>
-          <p><b>Try it.</b> Move the sliders and watch the answer change.</p>
-        </div>
+  <section class="block" id="decisions">
+    <p class="eyebrow" id="decEyebrow">A tool I built with AI</p>
+    <h2>A buying decision in one second.</h2>
+    <p class="intro"><b>What it is.</b> It checks an order against the team's rules and answers GO, CHECK or STOP.<br><b>Why it matters.</b> Routine decisions take seconds, so people only spend time on the exceptions.</p>
+    <span class="forbadge" id="forBadge" hidden></span>
+    <div class="scen" role="tablist" aria-label="Choose an example" id="scenTabs"></div>
+    <div class="panel tool">
+      <div>
+        <h3 id="scTitle"></h3>
+        <p class="sub" id="scSub">Move the sliders and watch the answer change.</p>
         <div class="controls">
-          <label for="price">Offer price <output id="priceOut"></output></label>
-          <input type="range" id="price" min="50" max="130" step="1" value="82">
-          <label for="vol">Volume <output id="volOut"></output></label>
-          <input type="range" id="vol" min="1000" max="9000" step="500" value="3000">
-          <label for="cov">Already bought for next month <output id="covOut"></output></label>
+          <label for="price"><span id="pLab">Price</span> <output id="priceOut"></output></label>
+          <input type="range" id="price">
+          <label for="vol"><span id="qLab">Quantity</span> <output id="volOut"></output></label>
+          <input type="range" id="vol">
+          <label for="cov"><span id="cLab">Already covered</span> <output id="covOut"></output></label>
           <input type="range" id="cov" min="0" max="100" step="5" value="60">
         </div>
-        <div class="verdict" id="verdict" aria-live="polite"><span class="vtag" id="vtag"></span><span id="vtext"></span></div>
-        <ul class="rules" id="rules"></ul>
-        <p class="fineprint">Fixed limits in this example: budget ceiling €95/MWh, 30-day average €78/MWh, forecast demand 10,000 MWh, credit line left €600,000.</p>
-        <div class="why">
-          <p><b>Why I built it.</b> To show how I work. I take a team's rules and data and turn them into a tool that handles routine decisions in seconds, so people only spend time on the exceptions. The same logic works for buying raw materials, freight or stock. I use tools like this for my own investments too. The final decision is always yours, the data just gets you there faster, and I always validate it against reliable sources. I can build a custom one for your team quickly.</p>
-        </div>
       </div>
-
-      <div class="panel dpanel">
-        <h3>What I'd automate first</h3>
-        <p class="sub">Small tools that give my team hours back every week.</p>
-        <ol class="auto">
-          <li><b>A morning snapshot.</b> Prices, our position and what moved overnight, ready before the first coffee.</li>
-          <li><b>Threshold alerts.</b> A message the moment a price or exposure crosses a limit we agreed on.</li>
-          <li><b>Go / no-go rules.</b> The checks on the left, so routine purchases move fast and exceptions are flagged.</li>
-          <li><b>Pre-filled approval notes.</b> When something needs my manager, it arrives as one page with the numbers and my recommendation.</li>
-          <li><b>Invoice and volume matching.</b> Automatic reconciliation, so nobody checks spreadsheets line by line.</li>
-        </ol>
+      <div>
+        <div class="light" aria-live="polite">
+          <div class="bulbs" aria-hidden="true"><i class="r" id="bR"></i><i class="y" id="bY"></i><i class="g" id="bG"></i></div>
+          <div><div class="big" id="vtag"></div><p id="vtext"></p></div>
+        </div>
+        <ul class="rules" id="rules"></ul>
       </div>
     </div>
+    <p class="whyline"><b>Why I built it.</b> To show how I work. Your rules plus your data become a tool that gives the team hours back every week. I can build one for your team, and the final call always stays with people.</p>
   </section>
 
   <section class="block" id="snake-section">
@@ -431,30 +483,17 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
   </section>
 
 
-  <section class="block">
+  <section class="block" id="story">
     <p class="eyebrow">The short version of my story</p>
     <h2>Where I've been, and what I learned there.</h2>
-    <p class="intro">Titles say what I did. These cards are about what I took away, because that's what I'll bring to your team.</p>
+    <p class="intro">Most recent first. Titles say what I did, the cards say what I took away.</p>
     <div class="story">
       <article class="chapter">
-        <span class="when">Dec 2022 – Jul 2025</span>
-        <h3>Co-Founder, Marketing &amp; Client Management</h3>
-        <p class="where">IAGO App · Lima, Peru</p>
-        <p class="did">I co-founded an AI start-up and worked on it full-time. Every week I analysed client data with Python, SQL and Excel, and grew Rento Peru's sales by 30% a month.</p>
-        <div class="learned">
-          <h4>What I learned</h4>
-          <ul>
-            <li>To build automations and get the most out of AI tools.</li>
-            <li>To build a team from scratch and run it with agile methods.</li>
-            <li>That clients trust numbers, so every decision starts with data.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="chapter">
+        <img class="pic" src="uq-team.webp" alt="Rodrigo with his logistics team at The University of Queensland" width="900" height="674" loading="lazy" decoding="async">
         <span class="when">2024 – 2026</span>
         <h3>Master of Business &amp; Logistics Coordinator</h3>
         <p class="where">The University of Queensland · Brisbane</p>
-        <p class="did">While doing my Master's, I worked in a team planning deliveries of IT equipment for 100 university departments, using order data to find delays and fix schedules.</p>
+        <p class="did">During my Master's, I worked in a team planning deliveries of IT equipment for 100 university departments, using order data to find delays and fix schedules.</p>
         <div class="learned">
           <h4>What I learned</h4>
           <ul>
@@ -465,6 +504,22 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
         </div>
       </article>
       <article class="chapter">
+        <img class="pic" src="rento.webp" alt="Rodrigo in a campaign video he made for the client Rento Peru" width="698" height="465" loading="lazy" decoding="async">
+        <span class="when">Dec 2022 – Jul 2025</span>
+        <h3>Co-Founder, Marketing &amp; Client Management</h3>
+        <p class="where">IAGO App · Lima, Peru</p>
+        <p class="did">I co-founded an AI start-up and worked on it full-time. I analysed client data every week and grew Rento Peru's sales by 30% a month. The photo is from a campaign I made for them.</p>
+        <div class="learned">
+          <h4>What I learned</h4>
+          <ul>
+            <li>To build automations and get the most out of AI tools.</li>
+            <li>To build a team from scratch and run it with agile methods.</li>
+            <li>That clients trust numbers, so every decision starts with data.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="chapter">
+        <img class="pic" src="innovation-week.webp" alt="Innovation Week at the University of Lima" width="698" height="523" loading="lazy" decoding="async">
         <span class="when">2018 – 2024</span>
         <h3>Bachelor's in Business Administration</h3>
         <p class="where">Universidad de Lima · Lima, Peru</p>
@@ -479,10 +534,6 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
         </div>
       </article>
     </div>
-    <figure class="stage">
-      <img src="stage.webp" alt="Rodrigo on stage at an InnovaULima entrepreneurship panel at the University of Lima" width="900" height="749" loading="lazy" decoding="async">
-      <figcaption>On stage at an InnovaULima panel, the University of Lima's entrepreneurship centre. I'm on the right.</figcaption>
-    </figure>
     <div class="extras">
       <span class="tag">Python · SQL · Advanced Excel · Power BI</span>
       <span class="tag">Salesforce · generative AI tools</span>
@@ -492,7 +543,7 @@ footer{margin-top:28px;text-align:center;color:var(--soft);font-size:13px}
     </div>
   </section>
 
-  <section class="close" aria-labelledby="close-title">
+  <section class="close" id="contact" aria-labelledby="close-title">
     <div>
       <h2 id="close-title">Thanks for getting this far. Most people don't.</h2>
       <p>If you've read this, you already know I care about the details. I'd love to hear what you're working on and how I could help. One message is all it takes.</p>
@@ -656,29 +707,72 @@ cv.addEventListener("touchend",e=>{
 });
 reset(); face.onload=draw; draw();
 
-/* ---------- Purchase check ---------- */
+/* ---------- Personalisation (?for=Company&s=scenario) ---------- */
+const PARAMS=new URLSearchParams(location.search);
+const FOR=(PARAMS.get("for")||"").replace(/[^\p{L}\p{N} &.\-']/gu,"").slice(0,40).trim();
+if(FOR){
+  document.getElementById("hello").textContent="Hi "+FOR+" team. Passed the ATS? Now meet me.";
+  const fb=document.getElementById("forBadge"); fb.textContent="Example picked for "+FOR; fb.hidden=false;
+}
+/* ---------- Decision tool ---------- */
 (function(){
-  const CEIL=95, AVG=78, DEMAND=10000, CREDIT=600000;
+  const SC={
+    energy:{tab:"Energy",title:"Buying electricity for next month",unit:"€/MWh",q:"MWh",pl:"Price",ql:"Volume",cl:"Already bought for next month",p:[50,130,1,82],v:[1000,9000,500,3000],ceil:95,avg:78,need:10000,limit:600000,lim:"credit line"},
+    supply:{tab:"Supply chain",title:"Ordering raw materials",unit:"€/tonne",q:"tonnes",pl:"Price",ql:"Quantity",cl:"Already ordered for next month",p:[400,900,10,560],v:[100,1500,50,600],ceil:650,avg:540,need:2000,limit:900000,lim:"purchasing budget"},
+    logistics:{tab:"Logistics",title:"Booking freight",unit:"€/container",q:"containers",pl:"Rate",ql:"Containers",cl:"Already booked for next month",p:[1200,3200,50,1800],v:[10,250,10,80],ceil:2300,avg:1750,need:300,limit:400000,lim:"freight budget"},
+    marketing:{tab:"Marketing",title:"Buying ad space for a campaign",unit:"€ per 1,000 views",q:"thousand views",pl:"Cost",ql:"Views",cl:"Monthly plan already booked",p:[3,15,0.5,6],v:[2000,30000,1000,10000],ceil:9,avg:6.5,need:40000,limit:180000,lim:"campaign budget left"},
+    finance:{tab:"Finance",title:"Placing an investment order",unit:"€ per share",q:"shares",pl:"Price",ql:"Shares",cl:"Target position already bought",p:[80,160,1,110],v:[200,4000,100,1500],ceil:125,avg:108,need:5000,limit:300000,lim:"cash available"}
+  };
   const price=document.getElementById("price"), vol=document.getElementById("vol"), cov=document.getElementById("cov");
   const pO=document.getElementById("priceOut"), vO=document.getElementById("volOut"), cO=document.getElementById("covOut");
   const vtag=document.getElementById("vtag"), vtext=document.getElementById("vtext"), rules=document.getElementById("rules");
-  const fmt=n=>n.toLocaleString("en-GB");
+  const bR=document.getElementById("bR"), bY=document.getElementById("bY"), bG=document.getElementById("bG");
+  const tabs=document.getElementById("scenTabs");
+  const fmt=n=>n.toLocaleString("en-GB",{maximumFractionDigits:2});
+  let cur;
+  function load(key){
+    cur=SC[key]; [...tabs.children].forEach(b=>b.setAttribute("aria-selected",b.dataset.k===key?"true":"false"));
+    document.getElementById("scTitle").textContent=cur.title;
+    document.getElementById("pLab").textContent=cur.pl; document.getElementById("qLab").textContent=cur.ql; document.getElementById("cLab").textContent=cur.cl;
+    [price.min,price.max,price.step,price.value]=cur.p; [vol.min,vol.max,vol.step,vol.value]=cur.v; cov.value=60; run();
+  }
   function run(){
-    const p=+price.value, v=+vol.value, c=+cov.value;
-    pO.textContent="€"+p+"/MWh"; vO.textContent=fmt(v)+" MWh"; cO.textContent=c+"%";
-    const value=p*v, after=c+Math.round(v/DEMAND*100);
+    const c=cur, p=+price.value, v=+vol.value, k=+cov.value;
+    pO.textContent="€"+fmt(p)+" "+c.unit.replace(/^€\s?/,""); vO.textContent=fmt(v)+" "+c.q; cO.textContent=k+"%";
+    const value=p*v, after=k+Math.round(v/c.need*100);
     const list=[
-      {s:p<=CEIL?"ok":"bad", t:p<=CEIL?`Price €${p} is within the €${CEIL} budget ceiling.`:`Price €${p} is above the €${CEIL} budget ceiling.`},
-      {s:after<=100?"ok":"bad", t:after<=100?`Covered after this deal: ${after}% of next month's needs. We don't buy more than we need.`:`Covered after this deal: ${after}%. That's more power than we need.`},
-      {s:value<=CREDIT?"ok":"bad", t:value<=CREDIT?`Order value €${fmt(value)} fits the €${fmt(CREDIT)} credit line.`:`Order value €${fmt(value)} exceeds the €${fmt(CREDIT)} credit line.`},
-      {s:p<=AVG*1.15?"ok":"warn", t:p<=AVG*1.15?`Price is within 15% of the 30-day average (€${AVG}).`:`Price is ${Math.round((p/AVG-1)*100)}% above the 30-day average. Worth a second look.`}
+      {s:p<=c.ceil?"ok":"bad", t:p<=c.ceil?`Price is under the €${fmt(c.ceil)} limit.`:`Price is over the €${fmt(c.ceil)} limit.`},
+      {s:after<=100?"ok":"bad", t:after<=100?`We only buy what we need (${after}% covered).`:`We'd buy more than we need (${after}%).`},
+      {s:value<=c.limit?"ok":"bad", t:value<=c.limit?`€${fmt(value)} fits the ${c.lim}.`:`€${fmt(value)} is more than the ${c.lim}.`},
+      {s:p<=c.avg*1.15?"ok":"warn", t:p<=c.avg*1.15?`Price is normal for the last 30 days.`:`Price is ${Math.round((p/c.avg-1)*100)}% above normal. Worth a look.`}
     ];
     rules.replaceChildren(...list.map(r=>{const li=document.createElement("li");const i=document.createElement("span");i.className="ic "+r.s;i.textContent=r.s==="ok"?"✓":r.s==="warn"?"!":"✕";const t=document.createElement("span");t.textContent=r.t;li.append(i,t);return li;}));
-    if(list.some(r=>r.s==="bad")){vtag.className="vtag stop";vtag.textContent="STOP";vtext.textContent="A hard limit is broken. The order is blocked and the reason is logged.";}
-    else if(list.some(r=>r.s==="warn")){vtag.className="vtag esc";vtag.textContent="ESCALATE";vtext.textContent="Within limits but unusual. My manager gets a one-page note with my recommendation.";}
-    else{vtag.className="vtag go";vtag.textContent="GO";vtext.textContent="All checks pass. The purchase goes ahead without taking anyone's time.";}
+    bR.classList.remove("on");bY.classList.remove("on");bG.classList.remove("on");
+    if(list.some(r=>r.s==="bad")){bR.classList.add("on");vtag.textContent="STOP";vtag.style.color="var(--coral)";vtext.textContent="A hard limit is broken, so the order is blocked and the reason is saved.";}
+    else if(list.some(r=>r.s==="warn")){bY.classList.add("on");vtag.textContent="CHECK";vtag.style.color="var(--gold)";vtext.textContent="Inside the limits but unusual. My manager gets a one-page note with my recommendation.";}
+    else{bG.classList.add("on");vtag.textContent="GO";vtag.style.color="var(--mint)";vtext.textContent="Every check passes. It goes ahead without taking anyone's time.";}
   }
-  [price,vol,cov].forEach(el=>el.addEventListener("input",run)); run();
+  Object.entries(SC).forEach(([k,c])=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.k=k;b.textContent=c.tab;b.addEventListener("click",()=>load(k));tabs.appendChild(b);});
+  [price,vol,cov].forEach(el=>el.addEventListener("input",run));
+  const want=PARAMS.get("s"); load(SC[want]?want:"energy");
+})();
+
+/* ---------- Nav highlight, back to top, counters ---------- */
+(function(){
+  const links=[...document.querySelectorAll('.topnav a[href^="#"]:not(.me)')];
+  const map=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove("on"));const a=map.get(e.target.id);if(a){a.classList.add("on");a.scrollIntoView({block:"nearest",inline:"center"});}}});},{rootMargin:"-45% 0px -50% 0px"});
+  map.forEach((a,id)=>{const el=document.getElementById(id); if(el) obs.observe(el);});
+  const tt=document.getElementById("toTop");
+  addEventListener("scroll",()=>tt.classList.toggle("show",scrollY>600),{passive:true});
+  tt.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cs=document.querySelectorAll("[data-count]");
+  const co=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting||reduce) return; co.unobserve(e.target);
+    const el=e.target, end=+el.dataset.count, pre=el.dataset.pre||"", suf=el.dataset.suf||""; let t0=null;
+    const step=ts=>{t0??=ts; const k=Math.min(1,(ts-t0)/1100); el.textContent=pre+Math.round(end*(1-Math.pow(1-k,3)))+suf; if(k<1) requestAnimationFrame(step);};
+    requestAnimationFrame(step);});},{threshold:.6});
+  cs.forEach(c=>co.observe(c));
 })();
 
 /* ---------- Copy email ---------- */
